@@ -10,9 +10,11 @@
 //   product ValidationResult -> the lab's DeterministicValidationResult.
 // - Association is synthesized as ground-truth-high: the lab tests validation reasoning,
 //   not network capture (that is covered by the product's own parity/live tests).
-// - Rule types the engine does not support yet (forbiddenWhen, stable_idempotency_key,
-//   standalone required_properties) are surfaced as `inconclusive` / `scope_unknown` with an
-//   explicit "needs SME validation" note — never faked as passed.
+// - Supported rule kinds (mapped onto TrackingRuleContract): expectedSequence,
+//   event_order (via the product's optional_events field — "if both occur, in this order"),
+//   and required_properties (required single-event path: the lab's ground truth treats event
+//   absence as a failure). Unsupported kinds (forbiddenWhen, stable_idempotency_key) surface
+//   as `inconclusive` / `scope_unknown` with a "needs SME validation" note — never faked.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -48,22 +50,85 @@ export async function runTelemetryTestValidation(
       results.push(unsupportedResult(rule, `engine unavailable: ${availability.reason}`));
       continue;
     }
-    if (!Array.isArray(rule.expectedSequence) || rule.expectedSequence.length === 0) {
+    const spec = engineSpec(rule);
+    if (!spec) {
       results.push(unsupportedResult(rule,
         `rule type '${rule.ruleType ?? (rule.forbiddenWhen ? "forbidden_event" : "unknown")}' is not supported by the telemetrytest engine yet (Phase 2 candidate); needs SME validation`));
       continue;
     }
-    results.push(runSequenceRule(rule, input, options.workDir));
+    results.push(runEngineRule(rule, spec, input, options.workDir));
   }
 
   return { mode: "advisory", results };
 }
 
 // ---------------------------------------------------------------------------------------------
-// One supported (sequence + required-properties) rule -> one real engine run.
+// Rule-kind normalization: what path/optional/property shape does this rule compile to?
 // ---------------------------------------------------------------------------------------------
-function runSequenceRule(
+export type EngineRuleSpec = {
+  kind: "sequence" | "event_order" | "required_properties";
+  expectedPath: string[];
+  optionalEvents: string[];
+  requiredProperties: Record<string, string[]>; // event -> property names
+  expected: string[]; // the lab-facing "expected" strings
+};
+
+export function engineSpec(rule: EngineRule): EngineRuleSpec | null {
+  if (Array.isArray(rule.expectedSequence) && rule.expectedSequence.length > 0) {
+    return {
+      kind: "sequence",
+      expectedPath: rule.expectedSequence,
+      optionalEvents: [],
+      requiredProperties: normalizeProps(rule.requiredProperties, rule.expectedSequence),
+      expected: rule.expectedSequence,
+    };
+  }
+  // event_order: "if both occur, `after` must follow `before`" — the product's optional_events
+  // field (Phase 2 fast-follow) expresses exactly this: neither event is required.
+  if (rule.ruleType === "event_order" && rule.before && rule.after) {
+    return {
+      kind: "event_order",
+      expectedPath: [rule.before, rule.after],
+      optionalEvents: [rule.before, rule.after],
+      requiredProperties: {},
+      expected: [`${rule.after} after ${rule.before} (when both occur)`],
+    };
+  }
+  // standalone required_properties: the lab's semantics (per ground truth) treat event absence
+  // as a failure, so the single-event path stays REQUIRED.
+  if (rule.ruleType === "required_properties" && rule.event && Array.isArray(rule.requiredProperties)) {
+    return {
+      kind: "required_properties",
+      expectedPath: [rule.event],
+      optionalEvents: [],
+      requiredProperties: { [rule.event]: rule.requiredProperties },
+      expected: rule.requiredProperties.map((prop: string) => `${rule.event}.${prop}`),
+    };
+  }
+  return null;
+}
+
+/** Sequence rules carry props either keyed by event (storm) or as a flat list (KU). */
+function normalizeProps(raw: unknown, path: string[]): Record<string, string[]> {
+  if (!raw) return {};
+  if (Array.isArray(raw)) {
+    // flat list: the lab applies it loosely; scope it to every path event that carries data —
+    // too aggressive for the engine, so skip flat lists on sequence rules (presence is the claim)
+    return {};
+  }
+  const out: Record<string, string[]> = {};
+  for (const [event, props] of Object.entries(raw as Record<string, unknown>)) {
+    if (path.includes(event) && Array.isArray(props)) out[event] = props as string[];
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+// One supported rule -> one real engine run.
+// ---------------------------------------------------------------------------------------------
+function runEngineRule(
   rule: EngineRule,
+  spec: EngineRuleSpec,
   input: { scenarioId: string; journeyId: string; telemetry: TelemetryEvidence },
   workRoot: string,
 ): DeterministicValidationResult["results"][number] {
@@ -74,7 +139,7 @@ function runSequenceRule(
   const emitted: any[] = input.telemetry.emittedEvents ?? [];
   const contractPath = join(workDir, "contract.json");
   const capturePath = join(workDir, "capture.json");
-  writeFileSync(contractPath, JSON.stringify(buildContract(rule, input.journeyId, emitted), null, 2));
+  writeFileSync(contractPath, JSON.stringify(buildContract(rule, spec, input.journeyId, emitted), null, 2));
   writeFileSync(capturePath, JSON.stringify(buildCapture(input, emitted), null, 2));
 
   const env: Record<string, string> = {
@@ -111,19 +176,19 @@ function runSequenceRule(
       return unsupportedResult(rule, "engine produced no readable output");
     }
   }
-  return mapResult(rule, report, emitted);
+  return mapResult(rule, spec, report, emitted);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Format translation
 // ---------------------------------------------------------------------------------------------
 
-/** Lab tracking-plan rule -> approved TrackingRuleContract (property types inferred from evidence). */
-export function buildContract(rule: EngineRule, journeyId: string, emitted: any[]): any {
+/** Lab tracking-plan rule + normalized spec -> approved TrackingRuleContract (types inferred from evidence). */
+export function buildContract(rule: EngineRule, spec: EngineRuleSpec, journeyId: string, emitted: any[]): any {
   const requiredProperties: Record<string, Record<string, string>> = {};
-  for (const [eventName, props] of Object.entries(rule.requiredProperties ?? {})) {
+  for (const [eventName, props] of Object.entries(spec.requiredProperties)) {
     const typed: Record<string, string> = {};
-    for (const prop of props as string[]) typed[prop] = inferType(prop, emitted);
+    for (const prop of props) typed[prop] = inferType(prop, emitted);
     requiredProperties[eventName] = typed;
   }
   return {
@@ -139,7 +204,8 @@ export function buildContract(rule: EngineRule, journeyId: string, emitted: any[
     }),
     mode: rule.mode === "observe" ? "observe" : "advisory",
     severity: rule.severity ?? "high",
-    expected_path: rule.expectedSequence,
+    expected_path: spec.expectedPath,
+    optional_events: spec.optionalEvents, // Phase 2 fast-follow: if-both-occur semantics
     required_properties: requiredProperties,
     known_unknowns: [],
   };
@@ -257,6 +323,7 @@ export function buildBaseline(rule: EngineRule, input: { journeyId: string; tele
 /** Product ValidationResult (report.json) -> the lab's per-rule result shape. */
 export function mapResult(
   rule: EngineRule,
+  spec: EngineRuleSpec,
   report: any,
   emitted: any[],
 ): DeterministicValidationResult["results"][number] {
@@ -289,6 +356,9 @@ export function mapResult(
   const failureType: DeterministicValidationResult["results"][number]["failureType"] =
     status === "passed" ? "none"
     : status === "inconclusive" ? "scope_unknown"
+    // required_properties rules report every failure as a schema problem (the lab's taxonomy:
+    // a missing carrier event for a property rule is still a schema_mismatch)
+    : spec.kind === "required_properties" ? "schema_mismatch"
     : primaryFinding?.type === "missing_required_event" ? "missing_event"
     : primaryFinding?.type === "wrong_order" ? "wrong_order"
     : primaryFinding?.type === "missing_required_property" || primaryFinding?.type === "property_type_mismatch" ? "schema_mismatch"
@@ -297,7 +367,7 @@ export function mapResult(
   return {
     ruleId: rule.ruleId,
     source: rule.source ?? "scenario-lab",
-    expected: rule.expectedSequence,
+    expected: spec.expected,
     actual,
     status,
     failureType,
