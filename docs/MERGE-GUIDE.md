@@ -172,6 +172,13 @@ as usual).
 | Status | `npm run status` |
 | Rollback prod | `scripts/rollback.sh prod` |
 
+## Process verification
+
+This process was verified end-to-end on 2026-07-02: bootstrap commit → branch protection →
+direct pushes to / rejected → this very change shipped via
+feature branch → PR → green  gate → squash merge → automatic
+preprod deploy, and released via a promotion PR (merge commit) → prod deploy →  tag.
+
 ## One-time repo administration
 
 Branch protection (already applied; safe to re-run — required check `typecheck · test · build`,
