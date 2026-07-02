@@ -164,11 +164,12 @@ decision-snapshot shard, JUnit, report.md) lands under `<out>/telemetrytest-engi
 
 - The engine location defaults to `/Users/karthik/Claude/Projects/Qualiber`; override with
   `QUALIBER_HOME=/path/to/qualiber`.
-- Rule types the engine does not support yet (`forbidden_event`, standalone
-  `required_properties`, `stable_idempotency_key`, `event_order`) are surfaced honestly as
-  `inconclusive` / `scope_unknown` with a "needs SME validation" note — never faked. Packs
-  containing them will score lower on `deterministicValidationCorrectness`; that gap IS the
-  measured product backlog (Phase 2 rule-type candidates).
+- Supported rule kinds: `expectedSequence`, `event_order` (mapped onto the product's
+  `optional_events` contract field — "if both occur, in this order"), and standalone
+  `required_properties` (required single-event path; event absence fails, matching ground
+  truth). Still unsupported (`forbidden_event`, `stable_idempotency_key`) surface honestly as
+  `inconclusive` / `scope_unknown` — never faked; those scores ARE the measured Phase 2
+  backlog (see the product repo's docs/design/Phase-2-Rule-Type-Candidates.md).
 - Impact drafts, test recommendations, and failure clusters remain simulated (Phase 2 scope) —
   the report therefore shows which parts of QualGraph are real today vs. aspirational.
 - `run-all` accepts `--engine` too, which makes the lab a regression benchmark for the real
