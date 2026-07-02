@@ -1,0 +1,33 @@
+name: CI
+
+# The test gate (same process as the Qualiber product repo). Runs on every PR and on pushes
+# to integration branches. A PR cannot merge unless this passes (branch protection).
+on:
+  pull_request:
+  push:
+    branches: [preprod, "feature/**", "fix/**", "docs/**"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Job name is the required status-check context — must match scripts/setup-branch-protection.sh.
+    name: typecheck · test · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22" # runtime needs --experimental-strip-types
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit + runtime tests
+        run: npm test
+      - name: Validate scenario packs
+        run: npm run validate-packs
+      - name: Build (run-all, simulated engine)
+        run: npm run build

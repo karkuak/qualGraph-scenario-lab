@@ -3,6 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "scenario-lab": "node --experimental-strip-types scenario-lab/src/cli.ts"
+    "scenario-lab": "node --experimental-strip-types scenario-lab/src/cli.ts",
+    "typecheck": "tsc -p scenario-lab/tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test 'scenario-lab/src/tests/*.test.ts'",
+    "validate-packs": "node --experimental-strip-types scenario-lab/src/cli.ts validate scenario-lab/scenario-packs/retail-checkout-payment-retry && node --experimental-strip-types scenario-lab/src/cli.ts validate scenario-lab/scenario-packs/kindle-unlimited-bookshelf-weblab-symphony",
+    "build": "npm run scenario-lab -- run-all scenario-lab/scenario-packs --out scenario-lab-output/ci-smoke",
+    "bench": "npm run scenario-lab -- run-all scenario-lab/scenario-packs --engine telemetrytest --out scenario-lab-output/bench",
+    "setup": "bash scripts/setup.sh",
+    "status": "bash scripts/status.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "rollback": "bash scripts/rollback.sh",
+    "release": "bash scripts/release.sh"
+  },
+  "version": "0.1.0",
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "typescript": "^5.6.0"
   }
 }

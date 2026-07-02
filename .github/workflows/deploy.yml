@@ -1,0 +1,71 @@
+name: Deploy
+
+# Promotion pipeline (same process as the Qualiber product repo).
+# preprod branch -> preprod env; main branch -> prod env + prod-vX.Y.Z tag.
+# Tests run again as a release gate before either deploy (defense in depth — the same
+# checks the pre-push hook and CI already ran).
+on:
+  push:
+    branches: [preprod, main]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: release gate (tests must pass)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run validate-packs
+      - run: npm run build
+
+  deploy-preprod:
+    name: deploy → preprod
+    needs: gate
+    if: github.ref == 'refs/heads/preprod'
+    runs-on: ubuntu-latest
+    environment: preprod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - run: bash scripts/deploy.sh preprod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenario-lab-preprod-release
+          path: dist-releases/preprod/
+          retention-days: 30
+
+  deploy-prod:
+    name: deploy → prod
+    needs: gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production # add required reviewers in GitHub for a manual approval gate
+    permissions:
+      contents: write # allow pushing the prod-vX.Y.Z release tag
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # full history so we can tag
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - run: bash scripts/deploy.sh prod
+      - name: Tag the released version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          git tag -f "prod-v${VERSION}" || true
+          git push origin "prod-v${VERSION}" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenario-lab-prod-release
+          path: dist-releases/prod/
+          retention-days: 90

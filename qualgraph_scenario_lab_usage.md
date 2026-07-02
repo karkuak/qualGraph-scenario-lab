@@ -1,5 +1,10 @@
 # How to Use the QualGraph Scenario Lab
 
+> **Contributing?** Code merge, CI, and deployment follow the same process as the Qualiber
+> product repo — branch off `preprod`, PR with a green `typecheck · test · build` gate,
+> squash-merge, promote `preprod → main` for releases (`prod-vX.Y.Z` tags). Full runbook:
+> [docs/MERGE-GUIDE.md](docs/MERGE-GUIDE.md). One-time setup: `npm run setup`.
+
 ## Overview
 
 The **Scenario Lab** is your internal proving ground for QualGraph. Its purpose is to test whether QualGraph can reason across messy enterprise evidence **before you have real customer apps or real customer integrations**.

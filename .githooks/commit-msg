@@ -1,0 +1,23 @@
+#!/bin/sh
+# Enforce Conventional Commits so history stays readable and CHANGELOG/versioning can be
+# automated later. Format: <type>(optional scope): subject
+# Allowed types: feat fix docs style refactor perf test build ci chore revert
+msg_file="$1"
+head_line="$(head -n 1 "$msg_file")"
+
+# Allow merge/revert/fixup commits through untouched (case-insensitive; space or colon after
+# the keyword) — covers git's "Merge branch …", GitHub's "Merge pull request …", and a manual
+# `git merge -m "merge: …"`.
+lc="$(printf '%s' "$head_line" | tr '[:upper:]' '[:lower:]')"
+case "$lc" in
+  "merge "*|"merge:"*|"revert "*|"revert:"*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9_.-]+\))?!?: .{1,}'
+if ! printf '%s' "$head_line" | grep -Eq "$pattern"; then
+  echo "✗ Commit message must follow Conventional Commits:" >&2
+  echo "    <type>(scope): subject        e.g. 'feat(validator): add timing check'" >&2
+  echo "  types: feat fix docs style refactor perf test build ci chore revert" >&2
+  echo "  got: $head_line" >&2
+  exit 1
+fi
