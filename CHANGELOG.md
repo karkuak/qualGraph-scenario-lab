@@ -6,6 +6,16 @@ versioning: [SemVer](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- **Engine adapter fast-follow rule types**: `event_order` maps onto the product's new
+  `optional_events` contract field (Qualiber ≥ 0.5.0+#56 — "if both occur, in this order"),
+  and standalone `required_properties` maps onto a required single-event path (event absence
+  fails, per ground-truth semantics; all failures reported as `schema_mismatch`). Measured
+  effect: storm pack `deterministicValidationCorrectness` 0 → 0.467 (overall 0.83 → 0.87);
+  retail baseline unchanged at 1.0. Remaining gaps (`forbidden_event`,
+  `stable_idempotency_key`) stay honestly `inconclusive` — Phase 2 validator work.
+
+
 ## [0.1.0] - 2026-07-02
 
 Initial release.
