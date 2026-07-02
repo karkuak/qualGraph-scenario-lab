@@ -1,0 +1,7 @@
+{
+  "id": "SIM-7712",
+  "title": "Personalized KU Bookshelf with Symphony upsell card and Weblab treatment",
+  "description": "Launch subscribed and unsubscribed Bookshelf behavior through Weblab treatment/control with a Symphony-style card.",
+  "acceptanceCriteria": ["subscribed customers should not see trial upsell", "unsubscribed customers see upsell treatment", "borrow CTA remains available", "experiment events are captured"],
+  "intentionallyOmitted": ["Kindle device sync", "return book side effects", "lapsed/cancelled customer state", "JP marketplace eligibility", "marketplace-specific catalog behavior", "experiment click/impression event completeness"]
+}

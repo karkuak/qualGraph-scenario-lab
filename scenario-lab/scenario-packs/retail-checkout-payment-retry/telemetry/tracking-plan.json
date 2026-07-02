@@ -1,0 +1,19 @@
+{
+  "version": "checkout_tracking_plan_v12",
+  "rules": [
+    {
+      "ruleId": "payment_retry_sequence",
+      "source": "checkout_tracking_plan_v12",
+      "expectedSequence": ["payment_failed", "payment_retry", "payment_success"],
+      "severity": "high",
+      "mode": "advisory",
+      "approved": true,
+      "blocking": false,
+      "requiredProperties": {
+        "payment_failed": ["payment_method", "failure_reason", "cart_id"],
+        "payment_retry": ["payment_method", "retry_count", "cart_id"],
+        "payment_success": ["payment_method", "order_id", "cart_id"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "qualgraph-scenario-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scenario-lab": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test src/tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

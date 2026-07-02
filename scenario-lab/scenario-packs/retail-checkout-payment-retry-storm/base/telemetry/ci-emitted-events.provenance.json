@@ -1,0 +1,25 @@
+{
+  "artifactId": "telemetry/ci-emitted-events.json",
+  "artifactType": "telemetry_contract",
+  "seedSources": [
+    {
+      "sourceId": "snowplow-schemas",
+      "usage": "telemetry_contract pattern"
+    },
+    {
+      "sourceId": "opentelemetry-demo",
+      "usage": "telemetry_contract pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

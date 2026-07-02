@@ -1,0 +1,21 @@
+{
+  "artifactId": "git/ownership-map.yaml",
+  "artifactType": "ownership_mapping",
+  "seedSources": [
+    {
+      "sourceId": "public-jira-v7",
+      "usage": "ownership gap pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "added missing JP marketplace owner",
+    "normalized team names"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "does not model real internal ownership systems"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "highConfidenceImpact": ["payment retry API", "checkout payment UI", "payment telemetry"],
+  "mediumConfidenceImpact": ["order confirmation", "coupon preservation"],
+  "lowConfidenceImpact": ["loyalty redemption"],
+  "unknownsNeedingConfirmation": ["inventory hold", "fraud recheck"]
+}

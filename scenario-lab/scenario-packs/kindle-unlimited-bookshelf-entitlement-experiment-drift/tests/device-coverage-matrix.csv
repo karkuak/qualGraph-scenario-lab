@@ -1,0 +1,6 @@
+surface,status,notes
+Web,covered,Cypress failure for subscribed upsell
+Android,covered,borrow smoke passed
+iOS,missing,not run
+Kindle Device,unknown,manual pending
+JP Marketplace,unknown,eligibility not confirmed

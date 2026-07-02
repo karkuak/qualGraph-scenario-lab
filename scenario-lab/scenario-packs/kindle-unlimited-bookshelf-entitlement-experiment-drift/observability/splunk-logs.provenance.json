@@ -1,0 +1,25 @@
+{
+  "artifactId": "observability/splunk-logs.ndjson",
+  "artifactType": "observability_signal",
+  "seedSources": [
+    {
+      "sourceId": "opentelemetry-demo",
+      "usage": "observability_signal pattern"
+    },
+    {
+      "sourceId": "openobserve-otel-demo-dataset",
+      "usage": "observability_signal pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

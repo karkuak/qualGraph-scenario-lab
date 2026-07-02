@@ -1,0 +1,6 @@
+{
+  "clusters": [
+    {"cluster": "telemetry sequence failure", "confidence": "high", "hypothesis": "payment_retry event was not observed between payment_failed and payment_success"},
+    {"cluster": "noisy regression failures", "confidence": "medium", "hypothesis": "unrelated environment or flaky suite"}
+  ]
+}

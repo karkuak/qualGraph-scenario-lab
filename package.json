@@ -1,0 +1,8 @@
+{
+  "name": "qualgraph-scenario-lab-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scenario-lab": "node --experimental-strip-types scenario-lab/src/cli.ts"
+  }
+}

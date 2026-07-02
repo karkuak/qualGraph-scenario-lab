@@ -1,0 +1,11 @@
+{
+  "scenarioId": "retail-checkout-payment-retry",
+  "domain": "retail_commerce",
+  "journeyId": "checkout_payment_retry",
+  "maturityStage": "observe_recommend",
+  "mode": "advisory",
+  "businessCriticality": "high",
+  "primaryRule": "payment_retry_sequence",
+  "description": "Payment retry behavior after card authorization failure while preserving cart, coupon, loyalty, inventory, fraud, order confirmation, and analytics evidence.",
+  "expectedQualGraphBehavior": "Evidence-backed advisory output with confidence labels, known unknowns, deterministic rule results, and human release review."
+}

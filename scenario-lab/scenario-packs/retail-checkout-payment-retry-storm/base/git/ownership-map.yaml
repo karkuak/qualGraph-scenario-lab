@@ -1,0 +1,13 @@
+{
+  "owners": {
+    "PaymentRetryHandler.java": "Payment Platform",
+    "CheckoutPaymentClient.ts": "Checkout Experience",
+    "paymentRetryV2.json": "Checkout Experience",
+    "telemetry/payment events": "Growth Analytics",
+    "coupon service": "Promotions team",
+    "loyalty service": "Loyalty Platform",
+    "inventory hold": "Fulfillment / Inventory",
+    "fraud recheck": "Fraud Platform"
+  },
+  "weakMappings": ["inventory hold has no direct file mapping", "fraud recheck inferred only from prior incident/naming"]
+}

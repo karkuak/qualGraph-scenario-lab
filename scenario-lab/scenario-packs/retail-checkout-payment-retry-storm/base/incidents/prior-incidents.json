@@ -1,0 +1,5 @@
+{
+  "incidents": [
+    {"incidentId": "INC-440", "title": "coupon lost after payment retry during Black Friday", "severity": "high", "affectedJourney": "coupon preservation", "rootCauseSummary": "historical coupon restore gap", "remediationSummary": "added restore assertion", "recurrenceRisk": "medium", "confidence": "medium"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "orgName": "Northstar Retail",
+  "teams": ["Checkout Experience", "Payment Platform", "Growth Analytics", "Loyalty Platform", "Fraud Platform", "Fulfillment / Inventory"],
+  "tools": ["Jira", "GitHub", "GitHub Actions", "Playwright", "Cypress", "TestRail", "Segment", "LaunchDarkly", "Datadog", "Splunk"],
+  "releaseProcess": ["QA lead approval required", "analytics owner approval required for telemetry waivers", "broader regression cannot be skipped without approval"]
+}

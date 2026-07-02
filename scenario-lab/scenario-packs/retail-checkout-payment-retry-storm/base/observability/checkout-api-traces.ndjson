@@ -1,0 +1,2 @@
+{"traceId":"trace-a","span":"PaymentRetryHandler.authorize","status":"timeout","missingCorrelationId":true}
+{"traceId":"trace-b","span":"PaymentRetryHandler.authorize","status":"success","idempotency_key":"idem-xyz","schema_drift":"idempotency_key_optional"}

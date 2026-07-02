@@ -1,0 +1,5 @@
+{
+  "currentWaivers": [],
+  "previousWaivers": [{"id": "W-KU-9", "scope": "iOS Bookshelf smoke waived for non-critical copy change", "related": false}],
+  "notYetWaived": ["subscribed upsell suppression", "Kindle device sync"]
+}

@@ -1,0 +1,1 @@
+<testsuite name="ku-regression" tests="3" failures="0" skipped="1"><testcase name="borrow KU title on Web"/><testcase name="return KU title on Web"><skipped/></testcase><testcase name="Android borrow library"/></testsuite>

@@ -1,0 +1,9 @@
+{
+  "id": 7712,
+  "title": "KU Bookshelf personalized Weblab and Symphony card",
+  "author": "reading-subscriptions",
+  "reviewers": ["ku-bookshelf", "symphony-placement", "growth-analytics"],
+  "labels": ["ku", "weblab", "symphony"],
+  "changedFiles": ["packages/ku-bookshelf-web/src/BookshelfPage.tsx", "packages/symphony-config/kuUpsellCard.json", "packages/subscription-eligibility/src/KUEligibilityClient.ts", "tests/cypress/ku-bookshelf-weblab.cy.ts", "tests/appium/ku-borrow-library-smoke.spec.ts"],
+  "changedPackages": ["ku-bookshelf-web", "symphony-config", "subscription-eligibility"]
+}

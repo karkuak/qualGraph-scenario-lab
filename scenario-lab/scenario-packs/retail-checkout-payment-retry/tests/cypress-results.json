@@ -1,0 +1,7 @@
+{
+  "framework": "Cypress",
+  "tests": [
+    {"name": "legacy checkout smoke", "status": "passed", "relevance": "partial"},
+    {"name": "old retry modal smoke", "status": "passed", "relevance": "stale"}
+  ]
+}

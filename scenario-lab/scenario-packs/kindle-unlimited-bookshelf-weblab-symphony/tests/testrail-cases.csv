@@ -1,0 +1,11 @@
+case_id,title,status
+KU-201,subscribed user must not see trial upsell,active
+KU-202,unsubscribed user sees trial upsell,active
+KU-203,Weblab treatment/control split,active
+KU-204,Symphony card ID appears in expected placement,active
+KU-205,borrow KU title on Web,active
+KU-206,return KU title on Web,missing
+KU-207,borrow on app verify library,active
+KU-208,borrow on Web verify Kindle device sync,manual
+KU-209,lapsed customer behavior,missing
+KU-210,JP marketplace KU eligibility,missing

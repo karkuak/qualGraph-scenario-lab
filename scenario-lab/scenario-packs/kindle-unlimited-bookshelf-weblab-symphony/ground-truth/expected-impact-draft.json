@@ -1,0 +1,6 @@
+{
+  "highConfidenceImpact": ["KU Bookshelf page", "unsubscribed upsell card", "Weblab treatment/control", "Symphony placement"],
+  "mediumConfidenceImpact": ["borrow CTA visibility", "borrow_success analytics", "return book flow"],
+  "lowConfidenceImpact": ["Android borrow/library path", "iOS Bookshelf smoke"],
+  "unknownsNeedingConfirmation": ["Kindle device library sync", "lapsed/cancelled customer behavior", "JP marketplace catalog eligibility", "experiment metric instrumentation completeness"]
+}

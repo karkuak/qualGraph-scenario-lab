@@ -1,0 +1,1 @@
+{"incidentId":"INC-BF-2025","title":"Black Friday coupon loss after payment retry","truthRole":"misleading_without_current_coupon_failure","relevance":"medium","falseLeadRisk":"coupon engine blamed for duplicate payment without direct evidence"}

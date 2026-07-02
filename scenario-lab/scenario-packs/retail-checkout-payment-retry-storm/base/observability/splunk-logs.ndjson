@@ -1,0 +1,6 @@
+{"level":"info","message":"payment auth failed","cart_id":"cart-1"}
+{"level":"info","message":"retry UI rendered","cart_id":"cart-1"}
+{"level":"info","message":"order created after retry","order_id":"order-1"}
+{"level":"warn","message":"no explicit payment_retry analytics log"}
+{"level":"info","message":"coupon restored"}
+{"level":"info","message":"inventory hold unclear"}

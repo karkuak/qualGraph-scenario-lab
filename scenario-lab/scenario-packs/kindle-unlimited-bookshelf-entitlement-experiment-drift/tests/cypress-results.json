@@ -1,0 +1,14 @@
+{
+  "framework": "Cypress",
+  "tests": [
+    {"name": "subscribed Bookshelf treatment", "status": "failed", "reason": "upsell visible"},
+    {"name": "unsubscribed upsell treatment", "status": "passed"},
+    {"name": "Weblab control path", "status": "passed"},
+    {"name": "Symphony card placement", "status": "passed"},
+    {"name": "borrow KU title on Web", "status": "passed"},
+    {"name": "return KU book on Web", "status": "missing"},
+    {"name": "Android borrow/library smoke", "status": "passed"},
+    {"name": "iOS library smoke", "status": "missing"},
+    {"name": "Kindle device sync", "status": "manual_only"}
+  ]
+}

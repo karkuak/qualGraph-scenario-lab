@@ -1,0 +1,25 @@
+{
+  "artifactId": "ground-truth/expected-failure-clusters.json",
+  "artifactType": "ground_truth",
+  "seedSources": [
+    {
+      "sourceId": "squad",
+      "usage": "ground_truth pattern"
+    },
+    {
+      "sourceId": "postmortem-patterns",
+      "usage": "ground_truth pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

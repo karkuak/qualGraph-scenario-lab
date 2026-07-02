@@ -1,0 +1,5 @@
+packages/ku-bookshelf-web/src/BookshelfPage.tsx
+packages/symphony-config/kuUpsellCard.json
+packages/subscription-eligibility/src/KUEligibilityClient.ts
+tests/cypress/ku-bookshelf-weblab.cy.ts
+tests/appium/ku-borrow-library-smoke.spec.ts

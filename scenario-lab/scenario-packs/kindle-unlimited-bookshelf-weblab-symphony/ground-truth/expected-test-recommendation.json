@@ -1,0 +1,5 @@
+{
+  "recommendedValidation": ["subscribed Bookshelf web Cypress", "unsubscribed upsell treatment/control", "Symphony subscribed suppression", "borrow KU title on Web", "return KU book on Web", "Android borrow/library smoke", "iOS Bookshelf smoke if in scope", "Kindle device sync confirmation if in scope"],
+  "doNotSkipWithoutApproval": ["Weblab treatment/control validation", "Symphony subscribed suppression", "borrow/entitlement validation", "marketplace-specific eligibility", "device sync"],
+  "humanApprovalRequired": true
+}

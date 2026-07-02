@@ -1,0 +1,13 @@
+{
+  "runId": "hydra-7712",
+  "ciSystem": "Hydra/TOD-like CI",
+  "jobs": [
+    {"name": "cypress-web", "status": "failed", "note": "subscribed suppression issue"},
+    {"name": "appium-android-smoke", "status": "passed"},
+    {"name": "xctest-ios-smoke", "status": "missing"},
+    {"name": "hydra-tod-regression", "status": "partial"},
+    {"name": "telemetry-validation", "status": "failed", "mode": "advisory"},
+    {"name": "accessibility", "status": "not_configured"}
+  ],
+  "flakySignals": ["library cache warning"]
+}

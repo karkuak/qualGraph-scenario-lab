@@ -1,0 +1,6 @@
+{
+  "orgName": "Reading Subscriptions Synthetic Org",
+  "teams": ["Reading Subscriptions", "KU Bookshelf", "Subscription Eligibility", "Symphony Placement", "Weblab Experimentation", "Kindle App", "Kindle Device", "Growth Analytics"],
+  "tools": ["SIM-like ticketing", "code repository", "TestRail", "Cypress", "Appium", "XCTest", "Hydra/TOD-like CI metadata", "Weblab-like experiment config", "Symphony-like placement metadata", "S3 artifacts", "CloudWatch/Splunk-style logs"],
+  "releaseProcess": ["QAE lead approval required", "Weblab/Symphony owner confirmation required", "analytics owner review pending for metric issues"]
+}

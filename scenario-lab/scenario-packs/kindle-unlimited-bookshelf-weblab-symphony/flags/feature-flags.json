@@ -1,0 +1,4 @@
+{
+  "weblab": {"weblabId": "KU_BOOKSHELF_PERSONALIZED_2026", "treatment": "T1", "control": "C", "status": "active", "marketplaces": ["US", "UK"], "missing": ["JP"]},
+  "symphony": {"cardId": "KU_UPSELL_CARD_V3", "placement": "bookshelf_top", "subscribedSuppressionRule": true, "duplicateCardDetection": "missing"}
+}

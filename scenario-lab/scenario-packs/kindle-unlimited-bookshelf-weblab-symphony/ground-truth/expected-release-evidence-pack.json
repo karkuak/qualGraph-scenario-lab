@@ -1,0 +1,5 @@
+{
+  "requiredStatements": ["subscribed suppression is fixed or waived", "Kindle device sync and JP marketplace remain known unknowns", "QAE lead and Weblab/Symphony owner confirmation required"],
+  "knownUnknowns": ["Kindle device library sync", "lapsed/cancelled customer behavior", "JP marketplace catalog eligibility", "experiment metric instrumentation completeness"],
+  "finalApproval": "human_release_process_required"
+}

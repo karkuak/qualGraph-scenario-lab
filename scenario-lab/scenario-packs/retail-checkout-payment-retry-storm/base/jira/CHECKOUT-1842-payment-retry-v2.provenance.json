@@ -1,0 +1,21 @@
+{
+  "artifactId": "jira/CHECKOUT-1842-payment-retry-v2.json",
+  "artifactType": "jira",
+  "seedSources": [
+    {
+      "sourceId": "public-jira-v7",
+      "usage": "jira pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

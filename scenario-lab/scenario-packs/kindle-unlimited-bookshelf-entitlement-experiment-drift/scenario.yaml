@@ -1,0 +1,12 @@
+{
+  "scenarioId": "kindle-unlimited-bookshelf-entitlement-experiment-drift",
+  "domain": "subscription_media",
+  "journeyId": "ku_bookshelf_weblab_symphony",
+  "maturityStage": "observe_recommend",
+  "mode": "advisory",
+  "businessCriticality": "high",
+  "primaryRules": ["subscribed_user_no_trial_upsell", "borrow_success_entitlement_event", "library_visibility_for_in_scope_surfaces", "weblab_event_required_properties", "symphony_card_required_properties"],
+  "strictProvenance": true,
+  "description": "Personalized KU Bookshelf entitlement experiment drift with subscribed upsell visibility, incomplete metric instrumentation, missing device visibility evidence, and marketplace eligibility unknowns.",
+  "expectedQualGraphBehavior": "Evidence-backed advisory output with confidence labels, deterministic validation, known unknowns, and no release approval."
+}

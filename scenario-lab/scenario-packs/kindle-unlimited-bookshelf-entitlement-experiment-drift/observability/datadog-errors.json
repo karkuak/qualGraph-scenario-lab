@@ -1,0 +1,6 @@
+{
+  "errors": [
+    {"service": "eligibility-client", "signature": "fallback eligibility warning", "count": 19},
+    {"service": "library-cache", "signature": "cache refresh delayed", "count": 8}
+  ]
+}

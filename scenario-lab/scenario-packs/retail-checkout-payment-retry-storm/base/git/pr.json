@@ -1,0 +1,8 @@
+{
+  "id": 4821,
+  "title": "Checkout payment retry v2",
+  "author": "riley.checkout",
+  "reviewers": ["payment-platform", "checkout-experience"],
+  "labels": ["checkout", "payment", "feature-flag"],
+  "changedFiles": ["src/checkout/payment/PaymentRetryHandler.java", "src/checkout/ui/CheckoutPaymentClient.ts", "config/flags/paymentRetryV2.json", "tests/playwright/checkout-payment-retry.spec.ts"]
+}

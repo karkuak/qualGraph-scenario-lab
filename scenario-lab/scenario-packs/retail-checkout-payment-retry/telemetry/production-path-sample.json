@@ -1,0 +1,5 @@
+{
+  "paths": [
+    {"path": ["cart_viewed", "checkout_started", "payment_submitted", "payment_failed", "payment_retry", "payment_success", "order_confirmation_viewed"], "frequency": 0.18, "confidence": "high"}
+  ]
+}

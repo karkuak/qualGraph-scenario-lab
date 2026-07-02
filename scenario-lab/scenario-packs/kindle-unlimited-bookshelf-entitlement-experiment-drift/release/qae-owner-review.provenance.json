@@ -1,0 +1,21 @@
+{
+  "artifactId": "release/qae-owner-review.md",
+  "artifactType": "release_governance",
+  "seedSources": [
+    {
+      "sourceId": "auditree",
+      "usage": "release_governance pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

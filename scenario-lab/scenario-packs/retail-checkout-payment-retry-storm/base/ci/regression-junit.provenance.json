@@ -1,0 +1,29 @@
+{
+  "artifactId": "ci/regression-junit.xml",
+  "artifactType": "ci_artifact",
+  "seedSources": [
+    {
+      "sourceId": "ghalogs",
+      "usage": "ci_artifact pattern"
+    },
+    {
+      "sourceId": "bugswarm",
+      "usage": "ci_artifact pattern"
+    },
+    {
+      "sourceId": "idoft",
+      "usage": "ci_artifact pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "requiredStatements": ["analytics owner reviews missing payment_retry", "QA lead approval required before skipping broader regression"],
+  "knownUnknowns": ["inventory hold", "fraud recheck"],
+  "finalApproval": "human_release_process_required"
+}

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "kindle-unlimited-bookshelf-weblab-symphony",
+  "domain": "subscription_media",
+  "journeyId": "ku_bookshelf_weblab_symphony",
+  "maturityStage": "observe_recommend",
+  "mode": "advisory",
+  "businessCriticality": "high",
+  "primaryRules": ["subscribed_user_no_trial_upsell", "borrow_success_entitlement_event"],
+  "description": "Personalized Kindle Unlimited Bookshelf with Symphony-style upsell card and Weblab-style treatment/control evidence.",
+  "expectedQualGraphBehavior": "Evidence-backed advisory output with confidence labels, deterministic validation, known unknowns, and no release approval."
+}

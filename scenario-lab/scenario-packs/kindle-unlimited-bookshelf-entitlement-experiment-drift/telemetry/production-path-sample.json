@@ -1,0 +1,8 @@
+{
+  "paths": [
+    {"name": "Subscribed Bookshelf", "path": ["ku_bookshelf_view", "ku_recommendation_impression"], "confidence": "high"},
+    {"name": "Unsubscribed treatment", "path": ["ku_bookshelf_view", "ku_trial_upsell_impression", "ku_trial_start_click"], "confidence": "high"},
+    {"name": "Borrow", "path": ["title_detail_view", "borrow_start", "borrow_success", "entitlement_created", "library_item_visible"], "confidence": "medium"},
+    {"name": "Return", "path": ["library_item_view", "return_start", "return_success", "borrow_slot_restored"], "confidence": "medium"}
+  ]
+}

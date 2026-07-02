@@ -1,0 +1,1 @@
+{"funnel":["checkout_started","payment_failed","payment_success","order_confirmation_viewed"],"schema_drift":"payment_retry absent from warehouse materialization","lateOrderConfirmation":true}

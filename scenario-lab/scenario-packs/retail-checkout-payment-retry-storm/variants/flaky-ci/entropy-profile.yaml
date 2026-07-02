@@ -1,0 +1,1 @@
+{"entropyProfile":{"timestampSkew":"high","staleTestRate":0.25,"missingOwnerRate":0.12,"orphanPrRate":0.05,"flakyTestRate":0.45,"telemetrySchemaDrift":"high","ciLogTruncation":"high","featureFlagMismatch":"medium","governanceContradiction":"medium","incidentFalseLeads":"high","missingCorrelationIdRate":0.3,"duplicateEventRate":0.35}}

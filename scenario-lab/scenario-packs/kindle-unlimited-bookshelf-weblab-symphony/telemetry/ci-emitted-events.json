@@ -1,0 +1,10 @@
+{
+  "events": [
+    {"event": "ku_bookshelf_view", "customer_state": "subscribed", "marketplace": "US", "treatment": "T1"},
+    {"event": "ku_trial_upsell_impression", "customer_state": "subscribed", "marketplace": "US", "treatment": "T1", "card_id": "KU_UPSELL_CARD_V3"},
+    {"event": "borrow_start", "title_id": "B001"},
+    {"event": "borrow_success", "title_id": "B001"},
+    {"event": "entitlement_created", "entitlement_id": "E001"}
+  ],
+  "missing": ["library_item_visible"]
+}

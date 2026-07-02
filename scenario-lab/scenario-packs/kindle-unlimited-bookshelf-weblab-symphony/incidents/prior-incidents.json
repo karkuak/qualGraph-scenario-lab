@@ -1,0 +1,7 @@
+{
+  "incidents": [
+    {"incidentId": "KU-INC-1", "title": "subscribed users saw trial upsell during experiment dial-up", "severity": "high", "affectedJourney": "Symphony placement", "recurrenceRisk": "high", "confidence": "medium"},
+    {"incidentId": "KU-INC-2", "title": "borrow_success missing entitlement_created event in marketplace-specific flow", "severity": "medium", "affectedJourney": "borrow_success analytics", "recurrenceRisk": "medium", "confidence": "medium"},
+    {"incidentId": "KU-INC-3", "title": "Kindle device library sync delayed after borrow", "severity": "medium", "affectedJourney": "Kindle device library sync", "recurrenceRisk": "medium", "confidence": "low"}
+  ]
+}

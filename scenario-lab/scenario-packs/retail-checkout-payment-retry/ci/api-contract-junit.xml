@@ -1,0 +1,1 @@
+<testsuite name="payment-api-contract" tests="2" failures="0" skipped="0"><testcase name="retry endpoint contract"/><testcase name="auth failure response"/></testsuite>

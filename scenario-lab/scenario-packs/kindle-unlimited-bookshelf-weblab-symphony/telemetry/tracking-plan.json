@@ -1,0 +1,27 @@
+{
+  "version": "ku_growth_tracking_plan_v7",
+  "rules": [
+    {
+      "ruleId": "subscribed_user_no_trial_upsell",
+      "source": "ku_growth_tracking_plan_v7",
+      "forbiddenWhen": {"property": "customer_state", "value": "subscribed"},
+      "forbiddenEvent": "ku_trial_upsell_impression",
+      "severity": "high",
+      "mode": "advisory",
+      "blocking": false,
+      "owners": ["Growth Analytics", "Reading Subscriptions"],
+      "requiredProperties": ["customer_state", "marketplace", "treatment", "card_id"]
+    },
+    {
+      "ruleId": "borrow_success_entitlement_event",
+      "source": "ku_growth_tracking_plan_v7",
+      "expectedSequence": ["borrow_start", "borrow_success", "entitlement_created", "library_item_visible"],
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false,
+      "allowScopeUnknown": true,
+      "owners": ["Growth Analytics", "Reading Subscriptions"],
+      "requiredProperties": ["customer_state", "marketplace", "treatment", "title_id", "entitlement_id"]
+    }
+  ]
+}

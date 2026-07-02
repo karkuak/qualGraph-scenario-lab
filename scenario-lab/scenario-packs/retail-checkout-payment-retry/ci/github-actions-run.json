@@ -1,0 +1,12 @@
+{
+  "runId": "gha-99182",
+  "ciSystem": "GitHub Actions",
+  "jobs": [
+    {"name": "smoke", "status": "passed"},
+    {"name": "api-contract", "status": "passed"},
+    {"name": "regression", "status": "failed", "note": "noisy unrelated failures"},
+    {"name": "accessibility", "status": "skipped"},
+    {"name": "telemetry-validation", "status": "failed", "mode": "advisory"}
+  ],
+  "flakySignals": ["regression/cart-cache.spec.ts"]
+}

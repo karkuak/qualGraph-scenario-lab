@@ -1,0 +1,12 @@
+{
+  "journeyId": "checkout_payment_retry",
+  "mappedAreas": [
+    {"area": "payment retry API", "confidence": "high", "reason": "Direct code and API contract evidence."},
+    {"area": "checkout payment UI", "confidence": "high", "reason": "Direct UI files and Playwright coverage."},
+    {"area": "payment telemetry", "confidence": "high", "reason": "Tracking plan and CI emitted events connected."},
+    {"area": "order confirmation", "confidence": "medium", "reason": "Observed in logs but not directly scoped."},
+    {"area": "coupon preservation", "confidence": "medium", "reason": "Prior incident and partial test evidence."},
+    {"area": "loyalty redemption", "confidence": "low", "reason": "Stale or skipped coverage."}
+  ],
+  "unknownAreas": ["inventory hold", "fraud recheck"]
+}

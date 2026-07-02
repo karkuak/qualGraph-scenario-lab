@@ -1,0 +1,11 @@
+{
+  "framework": "Playwright",
+  "tests": [
+    {"name": "checkout payment retry happy path", "status": "passed"},
+    {"name": "checkout payment retry telemetry", "status": "failed", "reason": "payment_retry missing"},
+    {"name": "coupon preserved after retry", "status": "passed"},
+    {"name": "loyalty redemption after retry", "status": "skipped", "reason": "stale"},
+    {"name": "inventory hold after retry", "status": "missing"},
+    {"name": "fraud recheck after retry", "status": "missing"}
+  ]
+}

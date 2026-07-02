@@ -1,0 +1,13 @@
+{
+  "owners": {
+    "BookshelfPage.tsx": "KU Bookshelf",
+    "kuUpsellCard.json": "Symphony Placement",
+    "KUEligibilityClient.ts": "Subscription Eligibility",
+    "Weblab config": "Weblab Experimentation",
+    "borrow/return": "Reading Subscriptions",
+    "Kindle App": "Kindle App",
+    "Kindle Device": "Kindle Device",
+    "metrics": "Growth Analytics"
+  },
+  "weakMappings": ["JP marketplace eligibility owner missing", "Kindle device sync owner present but no test evidence", "lapsed/cancelled customer behavior not mapped"]
+}

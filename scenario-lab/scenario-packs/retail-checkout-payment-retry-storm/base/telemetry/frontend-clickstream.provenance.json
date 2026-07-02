@@ -1,0 +1,25 @@
+{
+  "artifactId": "telemetry/frontend-clickstream.ndjson",
+  "artifactType": "telemetry_event_stream",
+  "seedSources": [
+    {
+      "sourceId": "snowplow-schemas",
+      "usage": "telemetry_event_stream pattern"
+    },
+    {
+      "sourceId": "opentelemetry-demo",
+      "usage": "telemetry_event_stream pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

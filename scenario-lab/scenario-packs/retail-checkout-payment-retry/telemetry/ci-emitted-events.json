@@ -1,0 +1,7 @@
+{
+  "events": [
+    {"event": "payment_failed", "payment_method": "card", "failure_reason": "auth_declined", "cart_id": "cart-1"},
+    {"event": "payment_success", "payment_method": "card", "order_id": "order-1", "cart_id": "cart-1"}
+  ],
+  "missing": ["payment_retry"]
+}

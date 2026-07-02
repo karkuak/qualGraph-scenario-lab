@@ -1,0 +1,6 @@
+{
+  "errors": [
+    {"service": "payment-retry", "signature": "HTTP 500 retry token refresh", "count": 7},
+    {"service": "coupon-service", "signature": "coupon restore warning", "count": 12}
+  ]
+}

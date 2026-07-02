@@ -1,0 +1,25 @@
+{
+  "artifactId": "tests/cypress-results.json",
+  "artifactType": "test_result",
+  "seedSources": [
+    {
+      "sourceId": "idoft",
+      "usage": "test_result pattern"
+    },
+    {
+      "sourceId": "bugswarm",
+      "usage": "test_result pattern"
+    }
+  ],
+  "syntheticEdits": [
+    "rewritten as synthetic artifact",
+    "normalized names and IDs",
+    "injected scenario-specific entropy markers"
+  ],
+  "sanitizationStatus": "fully_synthetic_no_raw_source_text",
+  "redistributionSafe": true,
+  "confidence": "high",
+  "knownLimitations": [
+    "pattern-seeded metadata only; no raw public source rows"
+  ]
+}

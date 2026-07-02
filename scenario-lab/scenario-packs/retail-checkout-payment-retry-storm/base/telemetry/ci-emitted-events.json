@@ -1,0 +1,15 @@
+{
+  "events": [
+    {"event": "submit_payment_clicked", "click_index": 1, "cart_id": "cart-1", "timestamp": "2026-06-30T12:00:01Z", "schema_drift": "frontend_v2"},
+    {"event": "submit_payment_clicked", "click_index": 2, "cart_id": "cart-1", "timestamp": 1782820802000},
+    {"event": "submit_payment_clicked", "click_index": 3, "cart_id": "cart-1", "timestamp": "2026/06/30 12:00:03"},
+    {"event": "payment_failed", "payment_method": "card", "failure_reason": "gateway_timeout", "cart_id": "cart-1"},
+    {"event": "payment_authorization_attempt", "logicalPaymentId": "logical-pay-777", "attempt": 1, "gateway_status": "timeout"},
+    {"event": "payment_authorization_attempt", "logicalPaymentId": "logical-pay-777", "attempt": 2, "gateway_status": "timeout", "idempotency_key": "idem-abc"},
+    {"event": "payment_authorization_attempt", "logicalPaymentId": "logical-pay-777", "attempt": 3, "gateway_status": "success", "idempotency_key": "idem-xyz"},
+    {"event": "payment_success", "payment_method": "card", "order_id": "order-1", "cart_id": "cart-1"},
+    {"event": "order_confirmation_viewed", "order_id": "order-1", "lateArrivalMs": 45000}
+  ],
+  "missing": ["payment_retry"],
+  "duplicateEventMarker": "duplicate submit_payment_clicked events"
+}

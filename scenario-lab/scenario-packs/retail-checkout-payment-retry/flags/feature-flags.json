@@ -1,0 +1,10 @@
+{
+  "flagId": "payment_retry_v2",
+  "provider": "LaunchDarkly",
+  "status": "on",
+  "rolloutPercentage": 10,
+  "cohorts": ["test"],
+  "fallback": "legacy retry",
+  "owner": "Checkout Experience",
+  "missing": ["fraud recheck flag linkage"]
+}

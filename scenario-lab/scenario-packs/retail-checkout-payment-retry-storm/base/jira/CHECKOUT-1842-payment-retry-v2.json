@@ -1,0 +1,7 @@
+{
+  "id": "CHECKOUT-1842",
+  "title": "Improve payment retry behavior after card authorization failure",
+  "description": "When card authorization fails, show a retry path and preserve cart state. Coupon and loyalty behavior may be affected but details are incomplete.",
+  "acceptanceCriteria": ["failed card auth shows retry option", "retry success completes order", "payment recovery metrics must be captured", "feature flag controlled rollout"],
+  "intentionallyOmitted": ["inventory hold behavior", "fraud recheck", "split tender", "gift card", "loyalty rollback"]
+}

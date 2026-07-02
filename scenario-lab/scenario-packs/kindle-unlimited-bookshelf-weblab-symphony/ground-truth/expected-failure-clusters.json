@@ -1,0 +1,7 @@
+{
+  "clusters": [
+    {"cluster": "Symphony suppression failure", "confidence": "high", "hypothesis": "trial upsell appeared for subscribed customer"},
+    {"cluster": "Kindle device sync unknown", "confidence": "unknown", "hypothesis": "device library visibility unknown unless in scope"},
+    {"cluster": "marketplace JP eligibility unknown", "confidence": "unknown", "hypothesis": "JP marketplace eligibility needs SME confirmation"}
+  ]
+}

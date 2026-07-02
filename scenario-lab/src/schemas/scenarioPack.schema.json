@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"ScenarioPack","type":"object","required":["scenarioId","domain","journeyId","mode"]}

@@ -1,0 +1,1 @@
+<testsuite name="flaky-checkout-regression" tests="3" failures="1" skipped="0"><testcase name="coupon restore flaky history"><failure>flaky timeout; rerun passed last week</failure></testcase><testcase name="loyalty stale state"/><testcase name="inventory hold manual"/></testsuite>

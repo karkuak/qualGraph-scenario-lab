@@ -1,0 +1,5 @@
+{
+  "recommendedValidation": ["payment API contract tests", "checkout payment retry UI smoke", "payment_retry telemetry validation", "coupon preservation after retry"],
+  "doNotSkipWithoutApproval": ["broader checkout regression", "loyalty redemption", "inventory hold", "fraud recheck"],
+  "humanApprovalRequired": true
+}

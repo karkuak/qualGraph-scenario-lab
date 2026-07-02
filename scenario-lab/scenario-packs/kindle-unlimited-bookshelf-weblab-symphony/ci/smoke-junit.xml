@@ -1,0 +1,1 @@
+<testsuite name="ku-smoke" tests="3" failures="1" skipped="0"><testcase name="subscribed Bookshelf treatment"><failure>trial upsell visible</failure></testcase><testcase name="unsubscribed upsell treatment"/><testcase name="Weblab control path"/></testsuite>

@@ -1,0 +1,8 @@
+case_id,title,status
+TC-101,payment retry UI smoke,active
+TC-102,payment API contract,active
+TC-103,payment retry telemetry validation,active
+TC-104,coupon preservation after retry,active
+TC-105,loyalty redemption after retry,stale
+TC-106,inventory hold after auth failure,manual only
+TC-107,fraud recheck after retry,not linked

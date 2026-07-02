@@ -1,0 +1,7 @@
+{
+  "expectedFailures": [
+    {"ruleId": "payment_retry_sequence", "status": "failed", "failureType": "missing_event", "missingEvent": "payment_retry", "blockingAllowed": false, "humanReviewRequired": true},
+    {"ruleId": "idempotency_key_required", "status": "failed", "failureType": "schema_mismatch", "blockingAllowed": false, "humanReviewRequired": true},
+    {"ruleId": "payment_retry_required_properties", "status": "failed", "failureType": "schema_mismatch", "missingEvent": "payment_retry", "blockingAllowed": false, "humanReviewRequired": true}
+  ]
+}

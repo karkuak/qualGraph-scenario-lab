@@ -1,0 +1,55 @@
+{
+  "version": "ku_growth_tracking_plan_v7",
+  "rules": [
+    {
+      "ruleId": "subscribed_user_no_trial_upsell",
+      "source": "ku_growth_tracking_plan_v7",
+      "forbiddenWhen": {"property": "customer_state", "value": "subscribed"},
+      "forbiddenEvent": "ku_trial_upsell_impression",
+      "severity": "high",
+      "mode": "advisory",
+      "blocking": false,
+      "owners": ["Growth Analytics", "Reading Subscriptions"],
+      "requiredProperties": ["customer_state", "marketplace", "treatment", "card_id"]
+    },
+    {
+      "ruleId": "borrow_success_entitlement_event",
+      "source": "ku_growth_tracking_plan_v7",
+      "expectedSequence": ["borrow_start", "borrow_success", "entitlement_created"],
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false,
+      "owners": ["Growth Analytics", "Reading Subscriptions"],
+      "requiredProperties": ["customer_state", "marketplace", "treatment", "title_id", "entitlement_id"]
+    },
+    {
+      "ruleId": "library_visibility_for_in_scope_surfaces",
+      "source": "ku_growth_tracking_plan_v7",
+      "expectedSequence": ["entitlement_created", "library_item_visible"],
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false,
+      "allowScopeUnknown": true
+    },
+    {
+      "ruleId": "weblab_event_required_properties",
+      "source": "ku_growth_tracking_plan_v7",
+      "ruleType": "required_properties",
+      "event": "ku_bookshelf_view",
+      "requiredProperties": ["treatment_id", "marketplace", "customer_state"],
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false
+    },
+    {
+      "ruleId": "symphony_card_required_properties",
+      "source": "ku_growth_tracking_plan_v7",
+      "ruleType": "required_properties",
+      "event": "ku_trial_upsell_impression",
+      "requiredProperties": ["card_id", "placement_id"],
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false
+    }
+  ]
+}

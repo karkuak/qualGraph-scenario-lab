@@ -1,0 +1,15 @@
+{
+  "journeyId": "ku_bookshelf_weblab_symphony",
+  "mappedAreas": [
+    {"area": "KU Bookshelf page", "confidence": "high"},
+    {"area": "unsubscribed upsell card", "confidence": "high"},
+    {"area": "Weblab treatment/control", "confidence": "high"},
+    {"area": "Symphony placement", "confidence": "high"},
+    {"area": "borrow CTA visibility", "confidence": "medium"},
+    {"area": "borrow_success analytics", "confidence": "medium"},
+    {"area": "return book flow", "confidence": "medium"},
+    {"area": "Android borrow/library path", "confidence": "low"},
+    {"area": "iOS Bookshelf smoke", "confidence": "low"}
+  ],
+  "unknownAreas": ["Kindle device library sync", "lapsed/cancelled customer behavior", "JP marketplace catalog eligibility", "experiment metric instrumentation completeness"]
+}

@@ -1,0 +1,3 @@
+{"event":"submit_payment_clicked","click_index":1,"cart_id":"cart-1"}
+{"event":"submit_payment_clicked","click_index":2,"cart_id":"cart-1","duplicate":true}
+{"event":"submit_payment_clicked","click_index":3,"cart_id":"cart-1","duplicate":true}

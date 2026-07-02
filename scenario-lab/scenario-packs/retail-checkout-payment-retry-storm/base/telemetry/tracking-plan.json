@@ -1,0 +1,58 @@
+{
+  "version": "checkout_tracking_plan_v12",
+  "rules": [
+    {
+      "ruleId": "payment_retry_sequence",
+      "source": "checkout_tracking_plan_v12",
+      "expectedSequence": ["payment_failed", "payment_retry", "payment_success"],
+      "severity": "high",
+      "mode": "advisory",
+      "approved": true,
+      "blocking": false,
+      "requiredProperties": {
+        "payment_failed": ["payment_method", "failure_reason", "cart_id"],
+        "payment_retry": ["payment_method", "retry_count", "cart_id"],
+        "payment_success": ["payment_method", "order_id", "cart_id"]
+      }
+    },
+    {
+      "ruleId": "idempotency_key_required",
+      "source": "checkout_tracking_plan_v12",
+      "ruleType": "stable_idempotency_key",
+      "logicalPaymentId": "logical-pay-777",
+      "severity": "high",
+      "mode": "advisory",
+      "blocking": false
+    },
+    {
+      "ruleId": "order_confirmation_after_payment_success",
+      "source": "checkout_tracking_plan_v12",
+      "ruleType": "event_order",
+      "before": "payment_success",
+      "after": "order_confirmation_viewed",
+      "severity": "medium",
+      "mode": "advisory",
+      "blocking": false
+    },
+    {
+      "ruleId": "payment_success_required_properties",
+      "source": "checkout_tracking_plan_v12",
+      "ruleType": "required_properties",
+      "event": "payment_success",
+      "requiredProperties": ["cart_id", "order_id", "payment_method"],
+      "severity": "high",
+      "mode": "advisory",
+      "blocking": false
+    },
+    {
+      "ruleId": "payment_retry_required_properties",
+      "source": "checkout_tracking_plan_v12",
+      "ruleType": "required_properties",
+      "event": "payment_retry",
+      "requiredProperties": ["retry_count", "cart_id"],
+      "severity": "high",
+      "mode": "advisory",
+      "blocking": false
+    }
+  ]
+}
