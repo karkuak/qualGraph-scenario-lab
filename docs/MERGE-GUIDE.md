@@ -175,9 +175,9 @@ as usual).
 ## Process verification
 
 This process was verified end-to-end on 2026-07-02: bootstrap commit → branch protection →
-direct pushes to / rejected → this very change shipped via
-feature branch → PR → green  gate → squash merge → automatic
-preprod deploy, and released via a promotion PR (merge commit) → prod deploy →  tag.
+direct pushes to `preprod`/`main` rejected → this very change shipped via feature branch →
+PR → green `typecheck · test · build` gate → squash merge → automatic preprod deploy, and
+released via a promotion PR (merge commit) → prod deploy → `prod-v0.1.0` tag.
 
 ## One-time repo administration
 
