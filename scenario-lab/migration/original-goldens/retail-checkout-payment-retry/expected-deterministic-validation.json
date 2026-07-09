@@ -1,0 +1,5 @@
+{
+  "expectedFailures": [
+    {"ruleId": "payment_retry_sequence", "status": "failed", "failureType": "missing_event", "missingEvent": "payment_retry", "blockingAllowed": false, "humanReviewRequired": true}
+  ]
+}
