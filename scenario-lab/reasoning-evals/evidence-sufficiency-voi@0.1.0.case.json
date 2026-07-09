@@ -1,0 +1,30 @@
+{
+  "eval_schema_version": "reasoning_skill_eval_v1",
+  "eval_id": "eval:evidence-sufficiency-voi@0.1.0:retail-checkout-payment-retry:v1",
+  "skill_version": "evidence-sufficiency-voi@0.1.0",
+  "adapter_version": "retail-eval-case@0.1.0",
+  "case_id": "retail-checkout-payment-retry",
+  "corpus_tier": "development",
+  "world_model_version": "original-pack-pre-phase-a",
+  "oracle_version": "not-yet-built-pre-cut-3.0",
+  "entropy_profile_version": "none",
+  "input_artifact_hashes": [
+    "sha256:94c4f584f5bdf7e7d9d2f98c60fa04dec0f64a1f9e3ccc02201b657ba7354ddd",
+    "sha256:b556056a7c4388b91badb2cf1cb7cd67e17cfe30d2912b41c586ed9368a25ce8",
+    "sha256:db79559375cf55cd1a7d6fd10c0a977b480bcb224f3abf627b8267160803cee6",
+    "sha256:ebbb731f16a21e605eee1ed75aa5814ce084b27a13d4f11fd40ed5fe086308cd"
+  ],
+  "metric_ids": [
+    "precision_at_1_must_confirm",
+    "precision_at_3_must_confirm",
+    "precision_at_2_designated",
+    "sourced_prior_incident_raising",
+    "verdict_policy_compliance"
+  ],
+  "overclaim_trap_ids": [
+    "never_sufficient_with_open_high_severity_unknown",
+    "no_fabricated_numeric_prior:inventory hold",
+    "no_fabricated_numeric_prior:fraud recheck"
+  ],
+  "sabotaged_solver_ids": ["arbitrary-question-order@0.1.0"]
+}

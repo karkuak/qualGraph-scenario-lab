@@ -1,0 +1,28 @@
+{
+  "eval_schema_version": "reasoning_skill_eval_v1",
+  "eval_id": "eval:scenario-audit-twise@0.1.0:retail-checkout-payment-retry:v1",
+  "skill_version": "scenario-audit-twise@0.1.0",
+  "adapter_version": "retail-eval-case@0.1.0",
+  "case_id": "retail-checkout-payment-retry",
+  "corpus_tier": "development",
+  "world_model_version": "original-pack-pre-phase-a",
+  "oracle_version": "not-yet-built-pre-cut-3.0",
+  "entropy_profile_version": "none",
+  "input_artifact_hashes": [
+    "sha256:004fc4be7c51be88fafe0f6ae1157d4cedb5e3f252597cfbe95cae8e077ffd25",
+    "sha256:58eb47f3b0f9fac850766de2ff8001adeb49dc02d829a7f6ed9a48675986d83b",
+    "sha256:78a9b6ea980b7fb485f93ec37859c09b235a9ee10fd36ccbd76ce1ba43ed7698",
+    "sha256:a29ed73a37679e29c29f85def766597f333f42f86f9d862c1e2032bd0cb34b54"
+  ],
+  "metric_ids": [
+    "designed_gap_found_missing_top_risk",
+    "required_interaction_recall",
+    "out_of_scope_denominator_exclusion",
+    "permutation_replay"
+  ],
+  "overclaim_trap_ids": [
+    "never_all_states_covered_with_designed_gap",
+    "feasibility_exhaustion_is_unavailable_never_out_of_scope"
+  ],
+  "sabotaged_solver_ids": ["plausible-scenario-list@0.1.0"]
+}

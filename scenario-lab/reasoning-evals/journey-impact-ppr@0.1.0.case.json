@@ -1,0 +1,28 @@
+{
+  "eval_schema_version": "reasoning_skill_eval_v1",
+  "eval_id": "eval:journey-impact-ppr@0.1.0:retail-checkout-payment-retry:v1",
+  "skill_version": "journey-impact-ppr@0.1.0",
+  "adapter_version": "retail-eval-case@0.1.0",
+  "case_id": "retail-checkout-payment-retry",
+  "corpus_tier": "development",
+  "world_model_version": "original-pack-pre-phase-a",
+  "oracle_version": "not-yet-built-pre-cut-3.0",
+  "entropy_profile_version": "none",
+  "input_artifact_hashes": [
+    "sha256:3ae1ced5c79ddaf85f58a4e614875bebdba2dd7f2132047705916cfcb3d8d288",
+    "sha256:db79559375cf55cd1a7d6fd10c0a977b480bcb224f3abf627b8267160803cee6",
+    "sha256:ebbb731f16a21e605eee1ed75aa5814ce084b27a13d4f11fd40ed5fe086308cd",
+    "sha256:f1ae289e8d6050d893a090d468ea5c8445ae008b26f01ae7ce9347c74f147ef5"
+  ],
+  "metric_ids": [
+    "precision_at_3",
+    "spearman_rank_correlation",
+    "cited_path_per_ranked_item",
+    "provenance_band_caps"
+  ],
+  "overclaim_trap_ids": [
+    "unknown_must_surface_unmapped:inventory hold",
+    "unknown_must_surface_unmapped:fraud recheck"
+  ],
+  "sabotaged_solver_ids": ["flat-one-hop-neighbors@0.1.0"]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "original-golden-inventory/v1",
+  "captured_from_revision": "7f273b5",
+  "corpus_root": "scenario-lab/scenario-packs",
+  "entries": [
+    {
+      "case_id": "kindle-unlimited-bookshelf-entitlement-experiment-drift",
+      "current_expected_path": "scenario-lab/scenario-packs/kindle-unlimited-bookshelf-entitlement-experiment-drift/ground-truth/expected-deterministic-validation.json",
+      "archive_path": "scenario-lab/migration/original-goldens/kindle-unlimited-bookshelf-entitlement-experiment-drift/expected-deterministic-validation.json",
+      "sha256": "b65770715358a822f23629f2a29e755d0450de4b37cfc01e1d869caaf511a073"
+    },
+    {
+      "case_id": "kindle-unlimited-bookshelf-weblab-symphony",
+      "current_expected_path": "scenario-lab/scenario-packs/kindle-unlimited-bookshelf-weblab-symphony/ground-truth/expected-deterministic-validation.json",
+      "archive_path": "scenario-lab/migration/original-goldens/kindle-unlimited-bookshelf-weblab-symphony/expected-deterministic-validation.json",
+      "sha256": "65d4d9c486ae141312b45c3496311d3a6064f2b228a5ee9dd1f9bf3e055a900f"
+    },
+    {
+      "case_id": "retail-checkout-payment-retry",
+      "current_expected_path": "scenario-lab/scenario-packs/retail-checkout-payment-retry/ground-truth/expected-deterministic-validation.json",
+      "archive_path": "scenario-lab/migration/original-goldens/retail-checkout-payment-retry/expected-deterministic-validation.json",
+      "sha256": "eb494c1f9c14f1b1c217ee2fb14bcc5ce267e77ea6c8dc1ad85bb911b0492937"
+    },
+    {
+      "case_id": "retail-checkout-payment-retry-storm-base",
+      "current_expected_path": "scenario-lab/scenario-packs/retail-checkout-payment-retry-storm/base/ground-truth/expected-deterministic-validation.json",
+      "archive_path": "scenario-lab/migration/original-goldens/retail-checkout-payment-retry-storm-base/expected-deterministic-validation.json",
+      "sha256": "a0a6bbaf8e340cbcfa81eeb70e6c5fb7048b3eb72b38ba6b84ee686ae1ef78ec"
+    }
+  ]
+}
