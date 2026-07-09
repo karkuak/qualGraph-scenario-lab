@@ -35,7 +35,10 @@ export async function discoverExpectedValidation(
       if (!entry.isFile()) continue;
 
       const portable = child.split(sep).join("/");
-      if (portable.endsWith(EXPECTED_VALIDATION_SUFFIX)) {
+      if (
+        portable === EXPECTED_VALIDATION_SUFFIX ||
+        portable.endsWith(`/${EXPECTED_VALIDATION_SUFFIX}`)
+      ) {
         discovered.push(portable);
       }
     }

@@ -11,7 +11,10 @@ const [command, target, ...rest] = process.argv.slice(2);
 
 async function main() {
   if (command === "migrate" && target === "verify-originals") {
-    const inventoryPath = rest[0];
+    // --post-cutover: after generated-pack cutover the current pack path holds
+    // compiled output (LLD §21.1); only the immutable archive is then checked.
+    const postCutover = rest.includes("--post-cutover");
+    const inventoryPath = rest.filter((arg) => !arg.startsWith("--"))[0];
     if (!inventoryPath) {
       usage();
       process.exitCode = 1;
@@ -21,6 +24,7 @@ async function main() {
     const summary = await verifyOriginalGoldenInventory(
       resolve("."),
       inventory,
+      { requireCurrentMatch: !postCutover },
     );
     console.log(JSON.stringify(summary, null, 2));
     process.exitCode = summary.valid ? 0 : 1;
@@ -30,9 +34,14 @@ async function main() {
   if (command === "migrate" && target === "prepare-adjudication-review") {
     const inventoryPath = rest[0];
     const outIndex = rest.indexOf("--out");
+    const outValue = outIndex >= 0 ? rest[outIndex + 1] : undefined;
     const outputPath =
-      outIndex >= 0 ? rest[outIndex + 1] : "scenario-lab-output/phase-a-review";
-    if (!inventoryPath || !outputPath) {
+      outIndex >= 0
+        ? outValue && !outValue.startsWith("--")
+          ? outValue
+          : undefined
+        : "scenario-lab-output/phase-a-review";
+    if (!inventoryPath || inventoryPath.startsWith("--") || !outputPath) {
       usage();
       process.exitCode = 1;
       return;
@@ -93,7 +102,7 @@ function usage() {
   console.log("  npm run scenario-lab -- validate <scenario-pack>");
   console.log("  npm run scenario-lab -- run <scenario-pack> --out <dir> [--engine simulated|telemetrytest]");
   console.log("  npm run scenario-lab -- run-all <scenario-packs-dir> --out <dir>");
-  console.log("  npm run scenario-lab -- migrate verify-originals <inventory>");
+  console.log("  npm run scenario-lab -- migrate verify-originals <inventory> [--post-cutover]");
   console.log("  npm run scenario-lab -- migrate prepare-adjudication-review <inventory> --out <dir>");
 }
 

@@ -1,7 +1,7 @@
-import { createHash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
-import { dirname, relative, sep } from "node:path";
+import { dirname, isAbsolute, relative, sep } from "node:path";
 import { readJson } from "../runtime/fs.ts";
+import { sha256Hex } from "./hash.ts";
 import {
   discoverExpectedValidation,
   resolveContainedPath,
@@ -162,26 +162,61 @@ async function verifyEntryFile(
     return;
   }
 
+  let stat;
   try {
-    const stat = await lstat(candidate);
-    if (stat.isSymbolicLink()) {
-      errors.push({
-        code: "symlink_not_allowed",
-        message: `${kind} golden cannot be a symlink`,
-        case_id: entry.case_id,
-        path: relativePath,
-      });
-      return;
-    }
-    if (!stat.isFile()) throw new Error("not a regular file");
+    stat = await lstat(candidate);
+  } catch (error) {
+    errors.push({
+      code: "missing_file",
+      message: `${kind} golden unavailable: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+      case_id: entry.case_id,
+      path: relativePath,
+    });
+    return;
+  }
+  if (stat.isSymbolicLink()) {
+    errors.push({
+      code: "symlink_not_allowed",
+      message: `${kind} golden cannot be a symlink`,
+      case_id: entry.case_id,
+      path: relativePath,
+    });
+    return;
+  }
+  if (!stat.isFile()) {
+    errors.push({
+      code: "missing_file",
+      message: `${kind} golden is not a regular file`,
+      case_id: entry.case_id,
+      path: relativePath,
+    });
+    return;
+  }
 
+  try {
     const parentReal = await realpath(dirname(candidate));
     const fromRoot = relative(repositoryRoot, parentReal);
-    if (fromRoot === ".." || fromRoot.startsWith(`..${sep}`)) {
+    if (
+      fromRoot === ".." ||
+      fromRoot.startsWith(`..${sep}`) ||
+      isAbsolute(fromRoot)
+    ) {
       throw new Error("parent directory escapes repository root");
     }
+  } catch (error) {
+    errors.push({
+      code: "unsafe_path",
+      message: error instanceof Error ? error.message : String(error),
+      case_id: entry.case_id,
+      path: relativePath,
+    });
+    return;
+  }
 
-    const actual = sha256(await readFile(candidate));
+  try {
+    const actual = sha256Hex(await readFile(candidate));
     if (actual !== entry.sha256) {
       errors.push({
         code:
@@ -272,8 +307,4 @@ function assertInventoryShape(
   if (unknown.length > 0) {
     throw new Error(`inventory has unknown fields: ${unknown.join(", ")}`);
   }
-}
-
-function sha256(value: Uint8Array): string {
-  return createHash("sha256").update(value).digest("hex");
 }

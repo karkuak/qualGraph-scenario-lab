@@ -145,6 +145,12 @@ npm run scenario-lab -- migrate prepare-adjudication-review \
 Give the reviewer only the generated `phase-a-review/` directory. It contains the public
 tracking rules, emitted events, instructions, and empty worksheets for all four cases. It
 contains no existing/archived golden, compiler/oracle output, or defect-mapping code.
+Emitted events are sanitized to `{ "events": [...] }` — the legacy `missing` array is
+defect-derived (it names the injected answer) and never enters the reviewer surface.
+
+After generated-pack cutover, run the inventory check as
+`migrate verify-originals <inventory> --post-cutover`: the current pack paths then hold
+compiled output, so only the immutable archive is hash-checked.
 
 From `scenario-lab/`:
 

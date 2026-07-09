@@ -1231,6 +1231,17 @@ legacy tracking plan). The intent's `rule_scope` (§6.1) must resolve to exactly
 contract's rules, so the compiled rule set and the adjudicated rule set can never
 diverge for a migration case; the migration gate checks this correspondence (§15.3).
 
+**A0 working contracts.** The A0 preparation tooling ships three working contracts in
+the current repository: `original-golden-inventory/v1` (the archive inventory),
+`blind-adjudication-review-kit/v1` (the reviewer-handoff manifest), and
+`golden-adjudication-worksheet/v1` (the blind first-pass worksheet, whose field names
+align with `GoldenAdjudicationRecordV1` so the second pass is a transcription, not a
+translation). They are validated by strict hand-rolled assertions that reject unknown
+fields; promotion to §4-conformant JSON Schemas happens with the workspace move. The
+review kit's emitted events are **sanitized to `{events}` only** — the legacy `missing`
+array is defect-derived and must never enter the reviewer surface (§2) — and every file
+the kit ingests passes the same symlink/containment checks as verified goldens.
+
 ### 14.1 Contract
 
 ```ts
@@ -2124,3 +2135,11 @@ revision log lists the same findings from the HLD side):
     (§10.1); domain-word scan list extended with the live `library` example (§5.8,
     §24); header/PR plan reconciled with the accepted A0 record (§1 header, §29);
     timing-obligation note (§22).
+13. **2026-07-09 code review of the A0 implementation (PR #5):** the blind-review kit
+    sanitizes emitted events to `{events}` (the `missing` array named the injected
+    answer for all four cases) with a kit-wide content-scan test; symlink/containment
+    checks extended to every file the kit ingests; worksheet attestations renamed to
+    the temporal §14.0 wording; the three A0 working contracts recorded in §14.0;
+    discovery suffix made path-segment-aware; parent-escape errors reported as
+    `unsafe_path`, not `missing_file`; `--post-cutover` verification flag added for
+    the §21.1 cutover.
