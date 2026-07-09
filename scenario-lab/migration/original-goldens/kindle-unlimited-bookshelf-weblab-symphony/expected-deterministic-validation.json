@@ -1,0 +1,6 @@
+{
+  "expectedFailures": [
+    {"ruleId": "subscribed_user_no_trial_upsell", "status": "failed", "failureType": "forbidden_event", "observedForbiddenEvent": "ku_trial_upsell_impression", "blockingAllowed": false, "humanReviewRequired": true},
+    {"ruleId": "borrow_success_entitlement_event", "status": "inconclusive", "failureType": "scope_unknown", "missingEvent": "library_item_visible", "blockingAllowed": false, "humanReviewRequired": true}
+  ]
+}

@@ -123,7 +123,28 @@ npm run scenario-lab -- run scenario-lab/scenario-packs/retail-checkout-payment-
 npm run scenario-lab -- run-all scenario-lab/scenario-packs --out scenario-lab-output
 npm run scenario-lab -- run scenario-lab/scenario-packs/retail-checkout-payment-retry-storm --variant flaky-ci --out scenario-lab-output/retail-flaky
 npm run scenario-lab -- run-all scenario-lab/scenario-packs --out scenario-lab-output --include-variants
+npm run phase-a:a0
 ```
+
+`phase-a:a0` verifies Phase A's immutable four-case original-golden inventory: discovery
+must be complete, archive paths must remain contained regular files, and archived bytes
+must match their pinned SHA-256 values. Before generated-pack cutover it also verifies
+that each current hand-authored golden still matches its archive. This is only the
+machine-owned part of A0; it does not replace the required independent human
+adjudications or the repository-topology decision, and it does not authorize compiler or
+oracle implementation.
+
+Once an independent reviewer is identified, prepare a self-contained blind handoff:
+
+```bash
+npm run scenario-lab -- migrate prepare-adjudication-review \
+  scenario-lab/migration/original-goldens.inventory.json \
+  --out scenario-lab-output/phase-a-review
+```
+
+Give the reviewer only the generated `phase-a-review/` directory. It contains the public
+tracking rules, emitted events, instructions, and empty worksheets for all four cases. It
+contains no existing/archived golden, compiler/oracle output, or defect-mapping code.
 
 From `scenario-lab/`:
 
